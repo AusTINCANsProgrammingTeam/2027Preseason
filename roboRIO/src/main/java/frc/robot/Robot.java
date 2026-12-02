@@ -4,6 +4,9 @@
 
 package frc.robot;
 
+import edu.wpi.first.math.system.plant.DCMotor;
+import edu.wpi.first.wpilibj.simulation.SingleJointedArmSim;
+import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
 import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj2.command.CommandScheduler;
 import org.littletonrobotics.junction.LogFileUtil;
@@ -24,6 +27,27 @@ public class Robot extends LoggedRobot {
   private final RobotContainer m_robotContainer;
 
   private final Boolean replay_log = false;
+
+  private final double ArmLengthMeters = 2;
+
+  private final double ArmGearing = 400000000;
+
+  private final double MinArmRotRad = 0.785398;
+
+  private final double MaxArmRotRad = 3.14159;
+
+  private final double StartArmRotRad = 0.8;
+
+  private final SingleJointedArmSim m_SingleJointedArmSim =
+      new SingleJointedArmSim(
+          DCMotor.getNeo550(1),
+          ArmGearing,
+          SingleJointedArmSim.estimateMOI(ArmLengthMeters, 2),
+          ArmLengthMeters,
+          MinArmRotRad,
+          MaxArmRotRad,
+          true,
+          StartArmRotRad);
 
   /**
    * This function is run when the robot is first started up and should be used for any
@@ -115,7 +139,11 @@ public class Robot extends LoggedRobot {
 
   /** This function is called periodically during operator control. */
   @Override
-  public void teleopPeriodic() {}
+  public void teleopPeriodic() {
+    m_SingleJointedArmSim.setInputVoltage(4);
+    SmartDashboard.putNumber("Angle", m_SingleJointedArmSim.getAngleRads());
+    m_SingleJointedArmSim.update(0.020);
+  }
 
   @Override
   public void testInit() {
