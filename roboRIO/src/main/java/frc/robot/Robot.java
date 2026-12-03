@@ -142,6 +142,7 @@ public class Robot extends LoggedRobot {
   public void teleopPeriodic() {
     m_SingleJointedArmSim.setInputVoltage(4);
     SmartDashboard.putNumber("Angle", m_SingleJointedArmSim.getAngleRads());
+    SmartDashboard.putBoolean("Is Gay", true);
     m_SingleJointedArmSim.update(0.020);
   }
 
