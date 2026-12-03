@@ -142,6 +142,7 @@ public class Robot extends LoggedRobot {
   public void teleopPeriodic() {
     m_SingleJointedArmSim.setInputVoltage(12);
     SmartDashboard.putNumber("Angle", m_SingleJointedArmSim.getAngleRads());
+    SmartDashboard.putBoolean("is running", true);
     m_SingleJointedArmSim.update(0.020);
   }
 
