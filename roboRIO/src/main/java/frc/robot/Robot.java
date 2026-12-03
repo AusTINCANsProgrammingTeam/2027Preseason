@@ -28,9 +28,9 @@ public class Robot extends LoggedRobot {
 
   private final Boolean replay_log = false;
 
-  private final double ArmLengthMeters = 2;
+  private final double ArmLengthMeters = .5;
 
-  private final double ArmGearing = 400000000;
+  private final double ArmGearing = 4;
 
   private final double MinArmRotRad = 0.785398;
 
@@ -140,7 +140,7 @@ public class Robot extends LoggedRobot {
   /** This function is called periodically during operator control. */
   @Override
   public void teleopPeriodic() {
-    m_SingleJointedArmSim.setInputVoltage(4);
+    m_SingleJointedArmSim.setInputVoltage(12);
     SmartDashboard.putNumber("Angle", m_SingleJointedArmSim.getAngleRads());
     m_SingleJointedArmSim.update(0.020);
   }
