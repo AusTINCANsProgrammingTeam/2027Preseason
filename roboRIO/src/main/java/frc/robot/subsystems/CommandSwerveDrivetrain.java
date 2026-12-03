@@ -62,7 +62,7 @@ public class CommandSwerveDrivetrain extends TunerSwerveDrivetrain implements Su
           new SysIdRoutine.Mechanism(
               output -> setControl(m_translationCharacterization.withVolts(output)), null, this));
 
-  /* SysId routine for characterizing steer. This is used to find PID gains for the steer motors. */
+  /* SysId routine for characterizing steer. This is used to find PID gains for the steer motors. and is there in the code generated but not used */
   private final SysIdRoutine m_sysIdRoutineSteer =
       new SysIdRoutine(
           new SysIdRoutine.Config(
@@ -75,10 +75,10 @@ public class CommandSwerveDrivetrain extends TunerSwerveDrivetrain implements Su
               volts -> setControl(m_steerCharacterization.withVolts(volts)), null, this));
 
   /*
-   * SysId routine for characterizing rotation.
-   * This is used to find PID gains for the FieldCentricFacingAngle HeadingController.
-   * See the documentation of SwerveRequest.SysIdSwerveRotation for info on importing the log to SysId.
-   */
+  * SysId routine for characterizing rotation.
+  * This is used to find PID gains for the FieldCentricFacingAngle HeadingController.
+  * See the documentation of SwerveRequest.SysIdSwerveRotation for info on importing the log to SysId.
+   and is there in the code generated but not used */
   private final SysIdRoutine m_sysIdRoutineRotation =
       new SysIdRoutine(
           new SysIdRoutine.Config(

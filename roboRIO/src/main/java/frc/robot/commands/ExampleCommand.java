@@ -12,6 +12,8 @@ public class ExampleCommand extends Command {
   @SuppressWarnings("PMD.UnusedPrivateField")
   private final ExampleSubsystem m_subsystem;
 
+  /** this is not used for anything, but was there in the genterated code */
+
   /**
    * Creates a new ExampleCommand.
    *
